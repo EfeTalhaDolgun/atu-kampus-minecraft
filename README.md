@@ -1,22 +1,44 @@
-# ATÜ Kampüs → Minecraft
+<h1 align="center">🏫 ATÜ Kampüs → Minecraft</h1>
 
-[![tests](https://github.com/EfeTalhaDolgun/atu-kampus-minecraft/actions/workflows/tests.yml/badge.svg)](https://github.com/EfeTalhaDolgun/atu-kampus-minecraft/actions/workflows/tests.yml)
+<p align="center">Açık harita verisinden, Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi kampüsünü<br>3 kat büyütülmüş, içinde gezilebilen bir Minecraft Java dünyasına çeviren Python aracı.</p>
 
-Açık harita verisinden, Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi kampüsünü 3 kat büyütülmüş, içinde gezilebilen bir Minecraft Java dünyasına çeviren Python aracı.
+<p align="center">
+  <a href="https://github.com/EfeTalhaDolgun/atu-kampus-minecraft/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/EfeTalhaDolgun/atu-kampus-minecraft/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-green"></a>
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white">
+  <img alt="SciPy" src="https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white">
+  <img alt="OpenStreetMap" src="https://img.shields.io/badge/OpenStreetMap-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white">
+</p>
+
+<p align="center"><a href="#kurulum">Kurulum</a> · <a href="#kullanım">Kullanım</a> · <a href="#testler">Testler</a> · <a href="#veri-kaynakları-ve-lisans">Veri kaynakları</a></p>
+
+<p align="center"><img src="docs/onizleme.png" alt="Üretilen dünyanın izometrik görünümü" width="900"></p>
 
 > **English:** A Python pipeline that turns open map data (OpenStreetMap / Overture) into a playable Minecraft Java world of a university campus. It writes NBT and Anvil region files directly, without any Minecraft library.
 
-![Üretilen dünyanın izometrik görünümü](docs/onizleme.png)
-
 ## Öne çıkanlar
 
-- **Minecraft kütüphanesi yok:** NBT, Anvil region (`.mca`) ve Sponge schematic (`.schem`) formatları sıfırdan yazıldı.
-- **Binalar yeniden inşa edilir:** Gerçek bina sınırları blok ızgarasına oturtulur; kat, pencere, kapı ve tırmanılabilir merdiven eklenir.
-- **Gerçek çevre:** Arazi yüksekliği, yollar, ağaçlar, su, otopark, durak ve geçitler haritadan gelir.
-- **Elle düzeltme:** Kat sayıları `binalar.json` üzerinden bina bina değiştirilebilir.
-- **Doğrulama:** `verify_world.py` üretilen dünyayı diskten geri okuyup izometrik resmini çizer.
+- 🧱 **Minecraft kütüphanesi yok:** NBT, Anvil region (`.mca`) ve Sponge schematic (`.schem`) formatları sıfırdan yazıldı.
+- 🏢 **Binalar yeniden inşa edilir:** Gerçek bina sınırları blok ızgarasına oturtulur; kat, pencere, kapı ve tırmanılabilir merdiven eklenir.
+- 🌳 **Gerçek çevre:** Arazi yüksekliği, yollar, ağaçlar, su, otopark, durak ve geçitler haritadan gelir.
+- ✏️ **Elle düzeltme:** Kat sayıları `binalar.json` üzerinden bina bina değiştirilebilir.
+- 🔍 **Doğrulama:** `verify_world.py` üretilen dünyayı diskten geri okuyup izometrik resmini çizer.
 
 ## Nasıl çalışır
+
+```mermaid
+flowchart LR
+    A[.schem arazi] --> M[Kampüs modeli]
+    B[.glb zemin, yol, ağaç] --> M
+    C[GeoJSON binalar] --> M
+    D[GeoJSON altyapı] --> M
+    M --> E[NBT + Anvil yazıcı]
+    E --> F[Minecraft dünyası]
+```
 
 | Modül | Görevi |
 |---|---|
