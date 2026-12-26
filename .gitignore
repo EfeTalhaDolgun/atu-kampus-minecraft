@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Üretilen dünyalar ve girdiler (büyük, yeniden üretilebilir)
+/ATU Kampus*/
+*.zip
+*.schem
+*.glb
+*.mca
+OKU_BENI.txt
+
+# Uydu görüntüsü içeren veya ara çıktı olan görseller (yayın hakkı bizde değil)
+/*.png
+
+# Gizli bilgiler
+.env
+.env.*

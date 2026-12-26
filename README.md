@@ -1,0 +1,77 @@
+# ATÜ Kampüs → Minecraft
+
+[![tests](https://github.com/EfeTalhaDolgun/atu-kampus-minecraft/actions/workflows/tests.yml/badge.svg)](https://github.com/EfeTalhaDolgun/atu-kampus-minecraft/actions/workflows/tests.yml)
+
+Açık harita verisinden, Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi kampüsünü 3 kat büyütülmüş, içinde gezilebilen bir Minecraft Java dünyasına çeviren Python aracı.
+
+> **English:** A Python pipeline that turns open map data (OpenStreetMap / Overture) into a playable Minecraft Java world of a university campus. It writes NBT and Anvil region files directly, without any Minecraft library.
+
+![Üretilen dünyanın izometrik görünümü](docs/onizleme.png)
+
+## Öne çıkanlar
+
+- **Minecraft kütüphanesi yok:** NBT, Anvil region (`.mca`) ve Sponge schematic (`.schem`) formatları sıfırdan yazıldı.
+- **Binalar yeniden inşa edilir:** Gerçek bina sınırları blok ızgarasına oturtulur; kat, pencere, kapı ve tırmanılabilir merdiven eklenir.
+- **Gerçek çevre:** Arazi yüksekliği, yollar, ağaçlar, su, otopark, durak ve geçitler haritadan gelir.
+- **Elle düzeltme:** Kat sayıları `binalar.json` üzerinden bina bina değiştirilebilir.
+- **Doğrulama:** `verify_world.py` üretilen dünyayı diskten geri okuyup izometrik resmini çizer.
+
+## Nasıl çalışır
+
+| Modül | Görevi |
+|---|---|
+| `okul_mc/schem.py` | Sponge schematic okur |
+| `okul_mc/glb.py`, `landscape.py`, `ground.py` | 3B harita modelinden zemin, yol, ağaç ve su katmanlarını çıkarır |
+| `okul_mc/footprints.py` | Bina sınırlarını GeoJSON'dan ızgaraya aktarır |
+| `okul_mc/infra.py` | Otopark, durak, yaya geçidi ve kapıları ekler |
+| `okul_mc/campus.py` | Hepsini tek bir dünya modelinde birleştirir |
+| `okul_mc/world.py`, `anvil.py`, `nbt.py` | Modeli oynanabilir dünya klasörü olarak yazar |
+
+## Kurulum
+
+Python 3.10+ gerekir.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Kullanım
+
+İki girdi dosyası repoda yoktur, kendin sağlaman gerekir: alanın 1:1 `.schem` dosyası ve OpenGeoWorld'den alınmış `.glb` modeli. Bina ve altyapı verisi (`*.geojson`) repodadır.
+
+```bash
+python build_world.py okul_kampus.schem "ATU Kampus x3" --glb kampus.glb --buildings kampus_binalar.geojson --infra kampus_altyapi.geojson
+```
+
+Dünyayı Minecraft'ın kayıt klasörüne kopyalamak için (Windows, aynı isimde dünya varsa önce yedekler):
+
+```powershell
+.\kur.ps1 -Name "ATU Kampus x3"
+```
+
+Üretilen dünyanın bir bölgesini resme dökmek için:
+
+```bash
+python verify_world.py "ATU Kampus x3" cikti.png --box 0 0 400 400
+```
+
+Dünya 1.20.1 formatında yazılır; daha yeni Java sürümleri açarken kendisi yükseltir.
+
+## Testler
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+## Veri kaynakları ve lisans
+
+Kod [MIT](LICENSE) lisanslıdır. Harita verisi kendi lisansıyla gelir:
+
+- `kampus_binalar.geojson`, `kampus_altyapi.geojson` ve bunlardan türetilen `binalar.json`: [Overture Maps](https://overturemaps.org), © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright) ve Microsoft ML Buildings, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- Arazi yüksekliği: AWS Terrain Tiles (Mapzen / Tilezen).
+- Zemin renkleri: Esri World Imagery'den türetildi. Uydu görüntüsünün kendisi repoda yer almaz.
+
+Bu bir öğrenci projesidir; üniversitenin, Mojang'ın veya Microsoft'un resmî ürünü değildir.
