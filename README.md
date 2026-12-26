@@ -65,7 +65,7 @@ flowchart LR
 
 **Dünya dosyasını elle yazmak.** Minecraft her 16×16×16'lık bölümü, blok listesine işaret eden sıkıştırılmış sayılar olarak saklar. 1.16'dan beri bir sayı iki `long` arasına bölünemez. `anvil.py` bu paketlemeyi NumPy ile yapar; testler paketleyip geri açarak ve bilinen bir yerleşimle karşılaştırarak doğrular.
 
-**Büyütünce bozulan binalar.** 1:1 modeli 3 kat büyütmek kaba, içi dolu bloklar üretiyordu. Bu yüzden binalar kopyalanmaz, sınırlarından yeniden kurulur: tek blok kalınlığında duvar, 7 blokta bir kat, kapı ve merdiven boşluğu.
+**Büyütünce bozulan binalar.** 1:1 modelin bloklarını 3 kat büyütmek duvarları kalınlaştırır ve kenarları basamaklı bırakır. Bu yüzden binalar kopyalanmaz, sınırlarından yeniden kurulur: tek blok kalınlığında duvar, 7 blokta bir kat, kapı ve merdiven boşluğu.
 
 **Çapraz duvarlarda pencere aralığı.** Pencereler x veya z eksenine göre dizilince çapraz cephelerde sıklaşıp bozulur. Çözüm, bulanıklaştırılmış bina sınırının gradyanından duvarın yönünü bulup pencereleri duvar boyunca saymak. Düz, çapraz ve kavisli duvarlar aynı ritmi alır.
 
