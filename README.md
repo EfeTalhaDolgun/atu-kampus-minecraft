@@ -28,6 +28,18 @@
 - ✏️ **Elle düzeltme:** Kat sayıları `binalar.json` üzerinden bina bina değiştirilebilir.
 - 🔍 **Doğrulama:** `verify_world.py` üretilen dünyayı diskten geri okuyup izometrik resmini çizer.
 
+## Sayılarla
+
+| | |
+|---|---|
+| Harita boyutu | 2160 × 2157 blok |
+| Yazılan chunk | 18.225 |
+| Girdi | 189 bina sınırı, 112 altyapı öğesi |
+| Üretim süresi | yaklaşık 3,5 dakika (kendi bilgisayarımda) |
+| Test | 27 |
+
+<p align="center"><img src="docs/yakin-plan.png" alt="Kampüs merkezinin yakın plan görünümü" width="800"></p>
+
 ## Nasıl çalışır
 
 ```mermaid
@@ -48,6 +60,18 @@ flowchart LR
 | `okul_mc/infra.py` | Otopark, durak, yaya geçidi ve kapıları ekler |
 | `okul_mc/campus.py` | Hepsini tek bir dünya modelinde birleştirir |
 | `okul_mc/world.py`, `anvil.py`, `nbt.py` | Modeli oynanabilir dünya klasörü olarak yazar |
+
+## Çözülen problemler
+
+**Dünya dosyasını elle yazmak.** Minecraft her 16×16×16'lık bölümü, blok listesine işaret eden sıkıştırılmış sayılar olarak saklar. 1.16'dan beri bir sayı iki `long` arasına bölünemez. `anvil.py` bu paketlemeyi NumPy ile yapar; testler paketleyip geri açarak ve bilinen bir yerleşimle karşılaştırarak doğrular.
+
+**Büyütünce bozulan binalar.** 1:1 modeli 3 kat büyütmek kaba, içi dolu bloklar üretiyordu. Bu yüzden binalar kopyalanmaz, sınırlarından yeniden kurulur: tek blok kalınlığında duvar, 7 blokta bir kat, kapı ve merdiven boşluğu.
+
+**Çapraz duvarlarda pencere aralığı.** Pencereler x veya z eksenine göre dizilince çapraz cephelerde sıklaşıp bozulur. Çözüm, bulanıklaştırılmış bina sınırının gradyanından duvarın yönünü bulup pencereleri duvar boyunca saymak. Düz, çapraz ve kavisli duvarlar aynı ritmi alır.
+
+**Yürünebilir arazi.** Ölçek büyüyünce yamaçlar tırmanılamayan basamaklara dönüşür. `limit_slope`, komşu bloklar arasındaki fark en fazla 1 olana kadar çukurları doldurur, bina zeminlerine dokunmaz.
+
+**Farklı kaynakları hizalamak.** Bina verisi enlem/boylam, 3B model metre, dünya ise blok kullanır. Hepsi ortak bir merkeze göre tek ızgaraya izdüşürülür.
 
 ## Kurulum
 
